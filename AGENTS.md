@@ -18,7 +18,7 @@ A React web app and a Hono API in one pnpm workspace, served from one address. `
 
 ## Commands
 
-Run them from the top folder.
+Run them from the top folder. The tests need Chromium, so run `pnpm exec playwright install chromium` once.
 
 | Task | Command |
 |---|---|
