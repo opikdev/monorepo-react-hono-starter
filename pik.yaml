@@ -53,6 +53,6 @@ setup:
 next:
   - pnpm dev
 check:
-  - pnpm verify
   - pnpm exec playwright install chromium
+  - pnpm verify
   - pnpm test:e2e
