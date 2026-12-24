@@ -1,0 +1,37 @@
+{
+  "name": "monorepo-react-hono-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React web app and Hono API in one repo, with shared types, Postgres, and one command to run it all",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "pnpm --filter @repo/web build",
+    "start": "node --env-file-if-exists=.env --import ./apps/api/src/instrumentation.ts apps/api/src/index.ts",
+    "db:generate": "pnpm --filter @repo/api db:generate",
+    "db:check": "pnpm --filter @repo/api db:check",
+    "db:migrate": "node --env-file-if-exists=.env apps/api/src/db/migrate.ts",
+    "db:seed": "node --env-file-if-exists=.env apps/api/src/db/seed.ts",
+    "gen:routes": "pnpm --filter @repo/web gen:routes",
+    "format": "biome check --write .",
+    "lint": "biome check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test",
+    "check:routes": "pnpm --filter @repo/web check:routes",
+    "check:bundle": "pnpm --filter @repo/web check:bundle",
+    "verify": "pnpm lint && pnpm check:routes && pnpm typecheck && pnpm db:check && pnpm test && pnpm build && pnpm check:bundle && .agents/check.sh && .github/scripts/check-repo-standards.sh"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,48 @@
+name: monorepo-react-hono-starter
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: api_owner
+      POSTGRES_PASSWORD: api_owner_dev_password
+      POSTGRES_DB: api
+    volumes:
+      - ./apps/api/docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the temporary server used during first-time setup only listens on a socket.
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U api_owner -d api]
+      interval: 2s
+      timeout: 3s
+      retries: 90
+
+  # Builds the image that app reuses, so Compose builds it once.
+  migrate:
+    image: monorepo-react-hono-starter:local
+    build: .
+    read_only: true
+    command: [sh, -c, node apps/api/src/db/migrate.ts && node apps/api/src/db/seed.ts]
+    environment:
+      MIGRATION_DATABASE_URL: postgres://api_owner:api_owner_dev_password@db:5432/api
+      SEED_DEMO_DATA: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: monorepo-react-hono-starter:local
+    pull_policy: never
+    read_only: true
+    stop_grace_period: 45s
+    environment:
+      DATABASE_URL: postgres://api_app:api_app_dev_password@db:5432/api
+      DOCS_ENABLED: "true"
+    ports:
+      - 127.0.0.1:${APP_PORT:-3000}:3000
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:

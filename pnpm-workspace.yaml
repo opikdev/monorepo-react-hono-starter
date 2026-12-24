@@ -1,0 +1,26 @@
+packages:
+  - apps/*
+  - packages/*
+# One version for packages that several apps use. The web app reads the API's types, so hono must match.
+catalog:
+  "@types/node": ^26.6.12
+  "@vitest/coverage-v8": ^5.1.2
+  hono: ^5.0.5
+  typescript: ^7.1.2
+  vitest: ^5.1.2
+  zod: ^4.6.7
+allowBuilds:
+  "@embedded-postgres/darwin-arm64": true
+  "@embedded-postgres/darwin-x64": true
+  "@embedded-postgres/linux-arm": true
+  "@embedded-postgres/linux-arm64": true
+  "@embedded-postgres/linux-ia32": true
+  "@embedded-postgres/linux-ppc64": true
+  "@embedded-postgres/linux-x64": true
+  "@embedded-postgres/windows-x64": true
+  "@scarf/scarf": false
+  esbuild: true
+  msw: false
+  protobufjs: false
+overrides:
+  "@esbuild-kit/core-utils>esbuild": ^0.25.12
