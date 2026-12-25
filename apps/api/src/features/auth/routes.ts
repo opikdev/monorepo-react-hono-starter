@@ -13,6 +13,7 @@ import {
   createSession,
   createUser,
   deleteSession,
+  deleteUser,
   findUserByEmail,
   updatePasswordHash,
 } from './store.ts';
@@ -40,6 +41,17 @@ const loginSchema = z
     }),
   })
   .openapi('Login');
+
+const deleteUserSchema = z
+  .strictObject({
+    // Only checked against the stored one, so a stricter password policy never locks anyone in.
+    password: z
+      .string()
+      .min(1)
+      .max(passwordMaxLength)
+      .openapi({ example: 'correct-horse-battery' }),
+  })
+  .openapi('DeleteUser');
 
 const userSchema = z
   .object({
@@ -216,5 +228,38 @@ export function createAuthRouter({
         },
       }),
       (c) => c.json(presentUser(c.get('user')), 200),
+    )
+    .openapi(
+      createRoute({
+        method: 'delete',
+        path: '/users/me',
+        operationId: 'deleteCurrentUser',
+        summary: 'Delete the current user',
+        description:
+          'Deletes the account and all its data for good, and ends every session. It asks for the password, so a stolen session is not enough.',
+        tags: ['Auth'],
+        security: sessionSecurity,
+        middleware: [authRateLimit, requireAuth],
+        request: { body: jsonBody(deleteUserSchema) },
+        responses: {
+          204: { description: 'Account deleted', headers: clearedCookieHeader },
+          ...problemResponses('validation-failed', 'unauthorized', 'wrong-password'),
+        },
+      }),
+      async (c) => {
+        const { id, email } = c.get('user');
+        const { password } = c.req.valid('json');
+        const attempt = await loginFailures(c, email);
+        if (attempt.blocked) throw attempt.blocked;
+        const user = await findUserByEmail(db, email);
+        // No user means that another request just deleted it, which is what this one asks for.
+        if (user && !(await verifyPassword(password, user.passwordHash)).valid) {
+          throw new ProblemError('wrong-password', 'That password is wrong.');
+        }
+        await attempt.succeeded();
+        await deleteUser(db, id);
+        clearSessionCookie(c);
+        return c.body(null, 204);
+      },
     );
 }

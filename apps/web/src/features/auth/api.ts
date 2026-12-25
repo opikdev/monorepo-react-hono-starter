@@ -35,3 +35,7 @@ export async function logOut(): Promise<void> {
 export async function register(credentials: Credentials): Promise<void> {
   await request(api.users.$post({ json: credentials }));
 }
+
+export async function deleteAccount(password: string): Promise<void> {
+  await request(api.users.me.$delete({ json: { password } }));
+}

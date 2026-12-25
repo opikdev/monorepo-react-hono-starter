@@ -19,7 +19,7 @@ The server stops at startup if one of these is wrong.
 | `DATABASE_STATEMENT_TIMEOUT_MS` | `5000` | Stops slow queries |
 | `SESSION_TTL_HOURS` | `168` | How long a login lasts. At most 9600 |
 | `RATE_LIMIT_PER_MINUTE` | `300` | API requests per network |
-| `AUTH_RATE_LIMIT_PER_MINUTE` | `10` | Sign-ups and logins per network |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | `10` | Sign-ups, logins, and account deletions per network |
 | `LOGIN_FAILURE_LIMIT` | `5` | Wrong passwords per email address in each window |
 | `LOGIN_FAILURE_WINDOW_SECONDS` | `900` | That window |
 | `SHUTDOWN_DRAIN_SECONDS` | `5` | How long `/readyz` fails before the server stops taking requests |
@@ -62,6 +62,8 @@ The old version keeps running during a deploy, and people keep old pages open, s
 The server speaks plain HTTP, so your platform or proxy must provide HTTPS. Login cookies need it everywhere except on `localhost`. Make sure people can't reach the server without going through the proxy.
 
 Rate limits count per network, which the server reads from `X-Forwarded-For`. Set `TRUST_PROXY_HOPS` to the number of proxies that add to that header. If it's too high, clients can fake their address. If it's too low, everyone shares one limit.
+
+Deleting an account sends the password in the body of a `DELETE` request, which some proxies drop. Try it once through yours.
 
 ## Load something from another site
 

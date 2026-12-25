@@ -10,7 +10,7 @@ A React web app and its API in one repo. The web app reads the API's types strai
 - **One command:** `pnpm dev` starts the web app, the API, and Postgres. It needs no Docker and no settings file.
 - **Types that can't go stale:** rename a field in the API, and the web app's code shows an error. There's no client to generate and no package to rebuild.
 - **One thing to deploy:** a single Docker image serves the web app and the API from the same address.
-- **A real first feature:** sign-up, login, and notes, with paging, and a warning when two people edit the same note.
+- **A real first feature:** sign-up, login, account deletion, and notes, with paging, and a warning when two people edit the same note.
 - **Safe by default:** login cookies that scripts can't read, rate limits, a strict Content-Security-Policy, and a check that one user can't open another's notes.
 - **For everyone:** light and dark colors, keyboard access, and accessibility tests on every page.
 - **Current tools:** React 19, Vite 8, TanStack Router and Query, Tailwind CSS 4, shadcn/ui, Hono 5, Drizzle, and Postgres 18.

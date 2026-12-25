@@ -57,6 +57,7 @@ Each app has a `test/unit/architecture.test.ts` or `test/architecture.test.ts` t
 
 - **Two people editing:** every note has a version. Saving an old version is refused, and the form shows both texts.
 - **Sending twice:** the form sends an `Idempotency-Key` with a new note, so a retry after a lost connection doesn't create it twice.
+- **Deleting an account:** the password is checked, then the user's row is deleted, and the database removes everything that points to it. See [Decision 008](decisions/008-delete-accounts-at-once.md).
 - **Database users:** `api_owner` owns the tables and runs migrations. The app connects as `api_app`, which can't change the schema.
 
 ## Tests
