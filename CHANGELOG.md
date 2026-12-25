@@ -4,6 +4,15 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- A settings page where people can delete their account and all their data, after typing their password. A wrong password returns 403 `wrong-password` and counts toward `LOGIN_FAILURE_LIMIT`. See [Decision 008](docs/decisions/008-delete-accounts-at-once.md).
+- A test that fails when a foreign key to `users` would stop someone from deleting their account.
+
+### Changed
+
+- The 429 for `LOGIN_FAILURE_LIMIT` says "Too many wrong passwords" instead of "Too many failed logins".
+
 ## [0.1.1] - 2026-12-24
 
 ### Fixed

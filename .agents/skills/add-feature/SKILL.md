@@ -7,7 +7,7 @@ description: Add a feature that people see and that saves data, from the databas
 
 `notes` is the example for every step. Read its files first, and copy their shape.
 
-1. **Table.** Add it to `apps/api/src/db/schema.ts` with `id`, timestamps, `userId`, and an index on each foreign key. Then run `pnpm db:generate --name add_<name>`, and read the SQL it wrote.
+1. **Table.** Add it to `apps/api/src/db/schema.ts` with `id`, timestamps, `userId`, and an index on each foreign key. Delete its rows with their user, as `notes` does with `onDelete('cascade')`, or people can't delete their account. Then run `pnpm db:generate --name add_<name>`, and read the SQL it wrote.
 2. **ID prefix.** Add one to `apps/api/src/platform/public-id.ts`, such as `note`.
 3. **Limits.** Put lengths and other limits that both the form and the API check in `packages/shared/src/index.ts`.
 4. **API.** Copy `apps/api/src/features/notes/`: `store.ts` holds the queries, and `routes.ts` holds the endpoints. Every query filters by the signed-in user's ID. Chain each route with `.openapi()`, and return `c.json(body, status)`, so the web app gets its types. Keep the `Idempotency-Key` on endpoints that create something, and paging on lists that can grow past 100. Add the router to `apps/api/src/app.ts` in the same chain as the others.
