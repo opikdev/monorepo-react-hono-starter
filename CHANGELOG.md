@@ -4,6 +4,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 ### Added
 
 - A settings page where people can delete their account and all their data, after typing their password. A wrong password returns 403 `wrong-password` and counts toward `LOGIN_FAILURE_LIMIT`. See [Decision 008](docs/decisions/008-delete-accounts-at-once.md).

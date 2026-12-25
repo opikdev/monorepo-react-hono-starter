@@ -1,6 +1,6 @@
 {
   "name": "monorepo-react-hono-starter",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "React web app and Hono API in one repo, with shared types, Postgres, and one command to run it all",
   "license": "MIT",
